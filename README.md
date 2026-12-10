@@ -30,9 +30,10 @@ npm run preview
 |---------------------|---------------------------------------------|
 | `rspress.config.ts` | Site configuration                          |
 | `package.json`      | Dependencies and npm scripts                |
-| `docs/`             | Markdown content (home, guide, about)       |
-| `docs/_nav.json`    | Top navigation                              |
-| `docs/**/_meta.json` | Sidebar ordering                          |
+| `docs/v2/`          | Current version content (default, served at `/`) |
+| `docs/v1/`          | Previous version content (served at `/v1/`)      |
+| `docs/*/_nav.json`  | Top navigation per version                  |
+| `docs/**/_meta.json` | Sidebar ordering                           |
 | `theme/styles.css`  | Theme overrides (colors, fonts)             |
 
 ## License
