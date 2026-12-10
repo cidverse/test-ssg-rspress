@@ -31,7 +31,9 @@ npm run preview
 | `rspress.config.ts` | Site configuration                          |
 | `package.json`      | Dependencies and npm scripts                |
 | `docs/`             | Markdown content (home, guide, about)       |
-| `docs/guide/_meta.json` | Sidebar ordering for the guide section |
+| `docs/_nav.json`    | Top navigation                              |
+| `docs/**/_meta.json` | Sidebar ordering                          |
+| `theme/styles.css`  | Theme overrides (colors, fonts)             |
 
 ## License
 

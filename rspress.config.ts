@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@rspress/core';
 
 export default defineConfig({
@@ -6,11 +7,9 @@ export default defineConfig({
   title: 'Hello Rspress',
   description: 'A minimal Rspress demo site.',
   llms: true,
+  darkMode: 'dark',
+  globalStyles: fileURLToPath(new URL('./theme/styles.css', import.meta.url)),
   themeConfig: {
-    nav: [
-      { text: 'Docs', link: '/guide/' },
-      { text: 'About', link: '/about' },
-    ],
     footer: {
       message: 'Powered by Rspress',
     },

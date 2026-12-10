@@ -1,0 +1,39 @@
+:root {
+  --rp-c-brand: #62c4ff;
+  --rp-c-brand-light: #8ad4ff;
+  --rp-c-brand-lighter: #c4eaff;
+  --rp-c-brand-dark: #2f9fe0;
+  --rp-c-brand-darker: #1a7cb8;
+  --rp-c-brand-tint: rgba(98, 196, 255, 0.16);
+
+  --rp-font-family-base: 'Roboto Mono', Monaco, Menlo, Consolas, monospace;
+  --rp-font-family-mono: 'Roboto Mono', Monaco, Menlo, Consolas, monospace;
+}
+
+html.rp-dark {
+  --rp-c-bg: #0d1117;
+  --rp-c-bg-soft: #161b22;
+  --rp-c-bg-mute: #1f242c;
+  --rp-c-bg-alt: #05080c;
+  --rp-c-divider: rgba(182, 133, 255, 0.35);
+  --rp-c-divider-light: rgba(182, 133, 255, 0.18);
+  --rp-c-text-0: #ffffff;
+  --rp-c-text-1: #e8e9ed;
+  --rp-c-text-2: #a7a7a7;
+  --rp-c-text-3: #787878;
+  --rp-c-text-4: #585858;
+  --rp-c-text-code: #f83aff;
+  --rp-c-text-code-bg: rgba(248, 58, 255, 0.05);
+  --rp-c-text-code-border: rgba(248, 58, 255, 0.3);
+  --rp-c-link: #62c4ff;
+
+  --rp-home-hero-secondary-color: #f83aff;
+  --rp-home-hero-title-bg: linear-gradient(90deg, #62c4ff, #f83aff);
+  --rp-home-hero-button-bg: linear-gradient(90deg, #1a7cb8, #b02bb5);
+  --rp-home-feature-bg: rgba(35, 35, 35, 0.55);
+}
+
+html:not(.rp-dark) {
+  --rp-c-text-code: #b02bb5;
+  --rp-home-hero-title-bg: linear-gradient(90deg, #1a7cb8, #b02bb5);
+}
