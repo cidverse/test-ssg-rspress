@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.13.10",
+      "version": "0.13.12",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -24,8 +24,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -109,103 +109,22 @@
           },
           {
             "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 3
-          },
-          {
-            "id": "4",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
             "scope": "project",
             "action": "builtin://actions/sonarqube-scan",
             "run-after": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "run-after-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "access": {
               "env": [
@@ -271,7 +190,7 @@
               ]
             },
             "outputs": {},
-            "order": 4
+            "order": 2
           }
         ]
       },
@@ -314,8 +233,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.10",
-          "hash": "e0a8114da93b327268152df6524c5df9b8ae8d6061521ce172ecc6492f4d0f45",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -331,7 +250,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.13.10",
+      "version": "0.13.12",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -352,8 +271,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -437,103 +356,22 @@
           },
           {
             "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 3
-          },
-          {
-            "id": "4",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
             "scope": "project",
             "action": "builtin://actions/sonarqube-scan",
             "run-after": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "run-after-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "access": {
               "env": [
@@ -599,7 +437,7 @@
               ]
             },
             "outputs": {},
-            "order": 4
+            "order": 2
           }
         ]
       },
@@ -642,8 +480,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.10",
-          "hash": "e0a8114da93b327268152df6524c5df9b8ae8d6061521ce172ecc6492f4d0f45",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -659,7 +497,7 @@
       ]
     },
     "Release": {
-      "version": "0.13.10",
+      "version": "0.13.12",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -681,8 +519,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -767,103 +605,22 @@
           },
           {
             "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 3
-          },
-          {
-            "id": "4",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
             "scope": "project",
             "action": "builtin://actions/sonarqube-scan",
             "run-after": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "run-after-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "access": {
               "env": [
@@ -929,10 +686,10 @@
               ]
             },
             "outputs": {},
-            "order": 4
+            "order": 2
           },
           {
-            "id": "5",
+            "id": "3",
             "name": "changelog-generate",
             "slug": "changelog-generate",
             "stage": "publish",
@@ -941,16 +698,12 @@
             "run-after": [
               "betterleaks-scan",
               "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "access": {},
             "inputs": {},
@@ -961,10 +714,10 @@
                 }
               ]
             },
-            "order": 5
+            "order": 3
           },
           {
-            "id": "6",
+            "id": "4",
             "name": "github-release-publish",
             "slug": "github-release-publish",
             "stage": "publish",
@@ -974,17 +727,13 @@
               "betterleaks-scan",
               "changelog-generate",
               "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "changelog-generate",
               "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "uses-output-of": [
               "changelog-generate"
@@ -1038,10 +787,10 @@
               ]
             },
             "outputs": {},
-            "order": 6
+            "order": 4
           },
           {
-            "id": "7",
+            "id": "5",
             "name": "github-pages-publish",
             "slug": "github-pages-publish",
             "stage": "publish",
@@ -1050,16 +799,12 @@
             "run-after": [
               "betterleaks-scan",
               "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "sonarqube-scan",
-              "trivyfs-scan"
+              "sonarqube-scan"
             ],
             "uses-output-of": [
               "rspress-build-test-ssg-rspress"
@@ -1096,7 +841,7 @@
                 }
               ]
             },
-            "order": 7
+            "order": 5
           }
         ]
       },
@@ -1139,8 +884,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.10",
-          "hash": "e0a8114da93b327268152df6524c5df9b8ae8d6061521ce172ecc6492f4d0f45",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -1156,7 +901,7 @@
       ]
     },
     "Main": {
-      "version": "0.13.10",
+      "version": "0.13.12",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -1177,8 +922,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -1262,103 +1007,22 @@
           },
           {
             "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 3
-          },
-          {
-            "id": "4",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
             "scope": "project",
             "action": "builtin://actions/sonarqube-scan",
             "run-after": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "run-after-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "uses-output-of-by-name": [
-              "betterleaks-scan",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "betterleaks-scan"
             ],
             "access": {
               "env": [
@@ -1424,7 +1088,7 @@
               ]
             },
             "outputs": {},
-            "order": 4
+            "order": 2
           }
         ]
       },
@@ -1467,8 +1131,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.10",
-          "hash": "e0a8114da93b327268152df6524c5df9b8ae8d6061521ce172ecc6492f4d0f45",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
