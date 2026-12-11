@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.13.11",
+      "version": "0.13.12",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -114,93 +114,6 @@
               ]
             },
             "order": 1
-          },
-          {
-            "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 3
           }
         ]
       },
@@ -215,8 +128,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.11",
-          "hash": "33bef403479e715b78e9f4d12fc0ce8bc051c2ccc4e7a1ce35303a1357007b26",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -232,7 +145,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.13.11",
+      "version": "0.13.12",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -343,93 +256,6 @@
               ]
             },
             "order": 1
-          },
-          {
-            "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 3
           }
         ]
       },
@@ -444,8 +270,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.11",
-          "hash": "33bef403479e715b78e9f4d12fc0ce8bc051c2ccc4e7a1ce35303a1357007b26",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -461,7 +287,7 @@
       ]
     },
     "Release": {
-      "version": "0.13.11",
+      "version": "0.13.12",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -577,93 +403,6 @@
           },
           {
             "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 3
-          },
-          {
-            "id": "4",
             "name": "changelog-generate",
             "slug": "changelog-generate",
             "stage": "publish",
@@ -671,15 +410,11 @@
             "action": "builtin://actions/changelog-generate",
             "run-after": [
               "betterleaks-scan",
-              "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build-test-ssg-rspress"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
-              "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build [test-ssg-rspress]"
             ],
             "access": {},
             "inputs": {},
@@ -690,10 +425,10 @@
                 }
               ]
             },
-            "order": 4
+            "order": 2
           },
           {
-            "id": "5",
+            "id": "3",
             "name": "gitlab-release-publish",
             "slug": "gitlab-release-publish",
             "stage": "publish",
@@ -702,16 +437,12 @@
             "run-after": [
               "betterleaks-scan",
               "changelog-generate",
-              "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build-test-ssg-rspress"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "changelog-generate",
-              "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build [test-ssg-rspress]"
             ],
             "uses-output-of": [
               "changelog-generate"
@@ -768,10 +499,10 @@
               ]
             },
             "outputs": {},
-            "order": 5
+            "order": 3
           },
           {
-            "id": "6",
+            "id": "4",
             "name": "gitlab-pages-publish",
             "slug": "gitlab-pages-publish",
             "stage": "publish",
@@ -779,15 +510,11 @@
             "action": "builtin://actions/gitlab-pages-publish",
             "run-after": [
               "betterleaks-scan",
-              "rspress-build-test-ssg-rspress",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build-test-ssg-rspress"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
-              "rspress-build [test-ssg-rspress]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "rspress-build [test-ssg-rspress]"
             ],
             "uses-output-of": [
               "rspress-build-test-ssg-rspress"
@@ -821,7 +548,7 @@
                 }
               ]
             },
-            "order": 6
+            "order": 4
           }
         ]
       },
@@ -836,8 +563,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.11",
-          "hash": "33bef403479e715b78e9f4d12fc0ce8bc051c2ccc4e7a1ce35303a1357007b26",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -853,7 +580,7 @@
       ]
     },
     "Main": {
-      "version": "0.13.11",
+      "version": "0.13.12",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -964,93 +691,6 @@
               ]
             },
             "order": 1
-          },
-          {
-            "id": "2",
-            "name": "semgrep-scan",
-            "slug": "semgrep-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/semgrep-scan",
-            "access": {
-              "env": [
-                {
-                  "name": "SEMGREP_RULES"
-                },
-                {
-                  "name": "SEMGREP_APP_TOKEN",
-                  "secret": true
-                }
-              ],
-              "executables": [
-                {
-                  "name": "semgrep",
-                  "constraint": "\u003e= 0.0.0-0"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://semgrep.dev:443|GET,HEAD|POST,PUT:/api/**"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 2
-          },
-          {
-            "id": "3",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                },
-                {
-                  "name": "gitlab-sarif-converter"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                },
-                {
-                  "type": "report",
-                  "format": "gl-codequality"
-                }
-              ]
-            },
-            "order": 3
           }
         ]
       },
@@ -1065,8 +705,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.11",
-          "hash": "33bef403479e715b78e9f4d12fc0ce8bc051c2ccc4e7a1ce35303a1357007b26",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
